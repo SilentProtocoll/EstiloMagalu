@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALO | O Futuro do E-Commerce</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones premium -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            deep: '#0a0000',
+                            darkRed: '#1f0000',
+                            crimson: '#8B0000',
+                            neonRed: '#FF1E27',
+                            matteBlack: '#0d0d0d',
+                            glassBorder: 'rgba(255, 30, 39, 0.15)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos e Animações customizadas de alta fidelidade */
+        body {
+            background-color: #050000;
+            overflow-x: hidden;
+            color: #ffffff;
+        }
+
+        /* Barra de rolagem estilizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B0000;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF1E27;
+        }
+
+        /* Efeito de Vidro Cinematográfico */
+        .glass-panel {
+            background: rgba(13, 13, 13, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-panel-red {
+            background: rgba(31, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 30, 39, 0.15);
+        }
+
+        /* Brilhos de fundo */
+        .glow-radial {
+            background: radial-gradient(circle, rgba(255, 30, 39, 0.2) 0%, rgba(0,0,0,0) 70%);
+        }
+
+        /* Cursor Customizado Neon */
+        #custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #FF1E27;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+            mix-blend-mode: screen;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            #custom-cursor { display: block; }
+        }
+
+        /* Animações Flutuantes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 3s ease-in-out infinite;
+        }
+
+        /* Efeito de Shimmer nos Botões */
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+            opacity: 0;
+        }
+        .shimmer-btn:hover::after {
+            left: 120%;
+            opacity: 1;
+            transition: 0.7s ease-in-out;
+        }
+
+        /* Perspective para cards 3D */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            transform-style: preserve-3d;
+        }
+
+        /* Gradientes Texturas */
+        .text-gradient-red {
+            background: linear-gradient(135deg, #ffffff 30%, #ff888c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-200">
+
+    <!-- Cursor customizado -->
+    <div id="custom-cursor"></div>
+
+    <!-- Canvas de Partículas do Fundo (Estilo poeira estelar/fogo cinematográfico) -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- HEADER FLUTUANTE GLASSMORPHISM -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-4 px-4 lg:px-12">
+        <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-6 py-3 flex items-center justify-between shadow-2xl">
+            <!-- Logo minimalista -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="relative w-9 h-9 flex items-center justify-center rounded-lg bg-gradient-to-tr from-brand-crimson to-brand-neonRed shadow-[0_0_15px_rgba(255,30,39,0.5)] transition-transform duration-300 group-hover:scale-110">
+                    <span class="font-display font-bold text-white text-xl">V</span>
+                    <div class="absolute -inset-0.5 rounded-lg bg-brand-neonRed blur opacity-30 group-hover:opacity-75 transition duration-300"></div>
+                </div>
+                <span class="font-display font-bold text-2xl tracking-wider text-white">VORTEX<span class="text-brand-neonRed">.</span></span>
+            </a>
+
+            <!-- Barra de Pesquisa Grande -->
+            <div class="hidden md:flex items-center relative w-1/3">
+                <input type="text" placeholder="Pesquise o amanhã..." class="w-full bg-black/40 text-sm rounded-xl pl-11 pr-4 py-2.5 border border-white/10 focus:border-brand-neonRed focus:outline-none transition-all duration-300 text-white placeholder-white/30">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 text-white/40"></i>
+                <div class="absolute right-3 bg-brand-crimson/30 text-[10px] text-brand-neonRed font-bold px-1.5 py-0.5 rounded border border-brand-neonRed/30">CTRL K</div>
+            </div>
+
+            <!-- Menu Sofisticado -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/70">
+                <a href="#lancamentos" class="hover:text-white transition-colors duration-200 relative group py-1">Lançamentos<span class="absolute bottom-0 left-0 w-0 h-[2px] bg-brand-neonRed transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#ofertas" class="hover:text-white transition-colors duration-200 relative group py-1">Ofertas<span class="absolute bottom-0 left-0 w-0 h-[2px] bg-brand-neonRed transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#premium" class="hover:text-white transition-colors duration-200 relative group py-1">Vortex Pro<span class="absolute bottom-0 left-0 w-0 h-[2px] bg-brand-neonRed transition-all duration-300 group-hover:w-full"></span></a>
+            </nav>
+
+            <!-- Ícones Premium & Botão -->
+            <div class="flex items-center gap-4">
+                <!-- Busca Mobile trigger -->
+                <button class="md:hidden text-white/80 hover:text-white p-2 text-xl">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                
+                <!-- Sacola de Compras com Badge animado -->
+                <button onclick="toggleCart()" class="relative p-2 text-white/80 hover:text-white transition-colors duration-300">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-neonRed text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-brand-deep animate-pulse">0</span>
+                </button>
+
+                <!-- Botão de login brilhante -->
+                <button class="shimmer-btn bg-gradient-to-r from-brand-crimson to-brand-neonRed text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-[0_4px_20px_rgba(255,30,39,0.3)] hover:shadow-[0_4px_30px_rgba(255,30,39,0.6)] transition-all duration-300 transform active:scale-95">
+                    Entrar <i class="fa-solid fa-arrow-right-to-bracket ml-1.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEÇÃO HERO CINEMATOGRÁFICA -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-12 px-4 overflow-hidden z-10">
+        <!-- Glows de ambientação -->
+        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] glow-radial -z-10 opacity-60"></div>
+        <div class="absolute bottom-10 right-10 w-[600px] h-[600px] glow-radial -z-10 opacity-40"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+            
+            <!-- Conteúdo Textual Esquerdo -->
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left z-20">
+                <div class="inline-flex items-center gap-2 bg-brand-crimson/20 border border-brand-neonRed/30 px-3.5 py-1.5 rounded-full text-brand-neonRed text-xs font-bold tracking-widest uppercase animate-pulse">
+                    <span class="w-2 h-2 rounded-full bg-brand-neonRed inline-block"></span> VORTEX LABS 2026
+                </div>
+                
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl xl:text-7xl leading-tight tracking-tight text-white">
+                    Sinta a Fusão do <span class="text-gradient-red">Design e Poder.</span>
+                </h1>
+                
+                <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    Desenvolvido com tecnologia imersiva do amanhã. O novo Vortex Pro Max integra áudio espacial adaptativo e materiais aeroespaciais refinados.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <button class="shimmer-btn w-full sm:w-auto bg-white text-brand-deep hover:bg-white/90 px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(255,255,255,0.15)] transition-all duration-300 hover:scale-105 active:scale-95">
+                        Adquirir Agora <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <a href="#produtos" class="w-full sm:w-auto glass-panel border-white/10 hover:border-brand-neonRed/40 text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105">
+                        Explorar Coleção <i class="fa-solid fa-play text-xs text-brand-neonRed"></i>
+                    </a>
+                </div>
+
+                <!-- Estatísticas Estilo Startup Bilionária -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-white/5 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <div class="font-display font-bold text-3xl text-white">99.8%</div>
+                        <div class="text-[11px] text-gray-500 uppercase tracking-widest font-medium">Satisfação</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-3xl text-brand-neonRed">140k+</div>
+                        <div class="text-[11px] text-gray-500 uppercase tracking-widest font-medium">Entregues</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-3xl text-white">2.4h</div>
+                        <div class="text-[11px] text-gray-500 uppercase tracking-widest font-medium">Média Envio</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lado Direito: Display Holográfico 3D do Produto Principal -->
+            <div class="lg:col-span-6 flex justify-center items-center relative z-20">
+                <!-- Anéis Holográficos de Fundo -->
+                <div class="absolute w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] border border-brand-neonRed/10 rounded-full animate-pulse-ring -z-10"></div>
+                <div class="absolute w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] border border-white/5 rounded-full -z-10 animate-[spin_40s_linear_infinite]"></div>
+
+                <!-- Caixa Holográfica Base -->
+                <div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center bg-transparent perspective-1000">
+                    
+                    <!-- Produto Flutuante 3D (Simulado de Alto Nível) -->
+                    <div id="hero-product-card" class="card-inner w-full h-full flex items-center justify-center relative cursor-grab active:cursor-grabbing">
+                        
+                        <!-- Brilho Interno do Produto -->
+                        <div class="absolute w-[200px] h-[200px] rounded-full bg-brand-neonRed/30 blur-[80px] -z-10 animate-pulse"></div>
+                        
+                        <!-- Imagem do fone de ouvido de última geração (Perspectiva premium) -->
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Vortex Headphone" class="w-4/5 h-4/5 object-contain rounded-[40px] shadow-[0_20px_50px_rgba(255,30,39,0.4)] border border-brand-neonRed/30 animate-float">
+
+                        <!-- Tags flutuantes informativas à la Unreal Engine UI -->
+                        <div class="absolute top-[20%] left-0 glass-panel-red px-3 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 tracking-wider shadow-lg">
+                            <i class="fa-solid fa-microphone text-brand-neonRed animate-pulse"></i> ANC INTELIGENTE
+                        </div>
+                        <div class="absolute bottom-[25%] right-0 glass-panel px-3 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 tracking-wider shadow-lg border-white/10">
+                            <i class="fa-solid fa-bolt text-yellow-500"></i> BATERIA 120H
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+            <span class="text-[10px] tracking-widest text-gray-500 font-bold uppercase">Descobrir Mais</span>
+            <div class="w-[20px] h-[35px] border-2 border-white/20 rounded-full flex justify-center p-1">
+                <div class="w-[4px] h-[8px] bg-brand-neonRed rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SELOS DE SEGURANÇA E CONFIABILIDADE ULTRA PREMIUM -->
+    <section class="py-12 border-y border-white/5 bg-brand-deep/80 relative z-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center">
+                <!-- Selo 1 -->
+                <div class="flex flex-col items-center justify-center text-center p-4 glass-panel rounded-2xl border-white/5 hover:border-brand-neonRed/20 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-brand-crimson/10 text-brand-neonRed text-xl mb-3 shadow-[0_0_15px_rgba(255,30,39,0.15)]">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="text-xs font-bold text-white tracking-wide uppercase">Selo SSL Seguro</span>
+                    <span class="text-[10px] text-gray-500 mt-1">Conexão 256 bits</span>
+                </div>
+                <!-- Selo 2 -->
+                <div class="flex flex-col items-center justify-center text-center p-4 glass-panel rounded-2xl border-white/5 hover:border-brand-neonRed/20 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-brand-crimson/10 text-brand-neonRed text-xl mb-3 shadow-[0_0_15px_rgba(255,30,39,0.15)]">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="text-xs font-bold text-white tracking-wide uppercase">Compra Protegida</span>
+                    <span class="text-[10px] text-gray-500 mt-1">Garantia fim a fim</span>
+                </div>
+                <!-- Selo 3 -->
+                <div class="flex flex-col items-center justify-center text-center p-4 glass-panel rounded-2xl border-white/5 hover:border-brand-neonRed/20 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-brand-crimson/10 text-brand-neonRed text-xl mb-3 shadow-[0_0_15px_rgba(255,30,39,0.15)]">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <span class="text-xs font-bold text-white tracking-wide uppercase">Criptografado</span>
+                    <span class="text-[10px] text-gray-500 mt-1">Dados não salvos</span>
+                </div>
+                <!-- Selo 4 -->
+                <div class="flex flex-col items-center justify-center text-center p-4 glass-panel rounded-2xl border-white/5 hover:border-brand-neonRed/20 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-brand-crimson/10 text-brand-neonRed text-xl mb-3 shadow-[0_0_15px_rgba(255,30,39,0.15)]">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <span class="text-xs font-bold text-white tracking-wide uppercase">Reembolso Fácil</span>
+                    <span class="text-[10px] text-gray-500 mt-1">Garantia 30 dias</span>
+                </div>
+                <!-- Selo 5 -->
+                <div class="flex flex-col items-center justify-center text-center p-4 glass-panel rounded-2xl border-white/5 hover:border-brand-neonRed/20 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-brand-crimson/10 text-brand-neonRed text-xl mb-3 shadow-[0_0_15px_rgba(255,30,39,0.15)]">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="text-xs font-bold text-white tracking-wide uppercase">Site Verificado</span>
+                    <span class="text-[10px] text-gray-500 mt-1">Google Trust Certified</span>
+                </div>
+                <!-- Selo 6 -->
+                <div class="flex flex-col items-center justify-center text-center p-4 glass-panel rounded-2xl border-white/5 hover:border-brand-neonRed/20 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-brand-crimson/10 text-brand-neonRed text-xl mb-3 shadow-[0_0_15px_rgba(255,30,39,0.15)]">
+                        <i class="fa-solid fa-star text-yellow-500"></i>
+                    </div>
+                    <span class="text-xs font-bold text-white tracking-wide uppercase">Avaliação 4.9/5</span>
+                    <span class="text-[10px] text-gray-500 mt-1">Mais de 50 mil reviews</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO OFERTAS DO DIA -->
+    <section id="ofertas" class="py-24 relative z-10 px-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header Seção -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-brand-neonRed uppercase">Janela de Oportunidades</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Ofertas do Dia em Contagem</h2>
+                </div>
+                <!-- Timer Relógio Digital -->
+                <div class="glass-panel-red px-6 py-3 rounded-2xl flex items-center gap-4 border-brand-neonRed/30 shadow-[0_0_20px_rgba(255,30,39,0.1)]">
+                    <span class="text-[11px] text-gray-400 font-bold uppercase tracking-widest"><i class="fa-regular fa-clock text-brand-neonRed mr-1.5 animate-pulse"></i> Termina em:</span>
+                    <div class="flex items-center gap-2 font-display font-bold text-xl text-white tracking-widest">
+                        <span id="hours" class="bg-black/40 px-2 py-1 rounded">12</span>:
+                        <span id="minutes" class="bg-black/40 px-2 py-1 rounded">59</span>:
+                        <span id="seconds" class="bg-black/40 px-2 py-1 rounded">59</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Produtos Oferta -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group glass-panel rounded-3xl overflow-hidden border-white/5 hover:border-brand-neonRed/30 transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between shadow-2xl relative">
+                    <div class="absolute top-4 left-4 z-20 bg-brand-neonRed text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                        - 30% OFF
+                    </div>
+                    <div class="relative overflow-hidden aspect-video bg-black/30 flex items-center justify-center p-8">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Tenis Nike Vortex" class="w-4/5 object-contain transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-neonRed transition-colors duration-300">Sapatilha Aerodinâmica Apex</h3>
+                        <p class="text-sm text-gray-400 font-light">Amortecimento cibernético otimizado por inteligência mecânica generativa.</p>
+                        
+                        <!-- Barra de Estoque Restante -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold text-gray-500">
+                                <span>Resta apenas: <strong class="text-brand-neonRed">4 unidades</strong></span>
+                                <span>92% esgotado</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-neonRed rounded-full animate-pulse" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <div>
+                                <span class="text-xs text-gray-500 line-through">R$ 1.299,00</span>
+                                <div class="font-display font-bold text-2xl text-white">R$ 899,00 <span class="text-xs text-brand-neonRed font-semibold">no Pix</span></div>
+                            </div>
+                            <button onclick="addToCart('Apex Cyber Sneaker', 899.00)" class="shimmer-btn bg-brand-neonRed hover:bg-red-700 text-white w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-transform active:scale-95">
+                                <i class="fa-solid fa-plus text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group glass-panel rounded-3xl overflow-hidden border-white/5 hover:border-brand-neonRed/30 transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between shadow-2xl relative">
+                    <div class="absolute top-4 left-4 z-20 bg-brand-neonRed text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                        - 15% OFF
+                    </div>
+                    <div class="relative overflow-hidden aspect-video bg-black/30 flex items-center justify-center p-8">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Vortex Watch" class="w-4/5 object-contain transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-neonRed transition-colors duration-300">Chronos Quantum Watch</h3>
+                        <p class="text-sm text-gray-400 font-light">Moldura em titânio cirúrgico escovado com tela holográfica flexível integrada.</p>
+                        
+                        <!-- Barra de Estoque Restante -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold text-gray-500">
+                                <span>Resta apenas: <strong class="text-brand-neonRed">12 unidades</strong></span>
+                                <span>70% esgotado</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-neonRed rounded-full animate-pulse" style="width: 70%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <div>
+                                <span class="text-xs text-gray-500 line-through">R$ 2.499,00</span>
+                                <div class="font-display font-bold text-2xl text-white">R$ 2.124,00 <span class="text-xs text-brand-neonRed font-semibold">no Pix</span></div>
+                            </div>
+                            <button onclick="addToCart('Chronos Quantum Watch', 2124.00)" class="shimmer-btn bg-brand-neonRed hover:bg-red-700 text-white w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-transform active:scale-95">
+                                <i class="fa-solid fa-plus text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group glass-panel rounded-3xl overflow-hidden border-white/5 hover:border-brand-neonRed/30 transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between shadow-2xl relative">
+                    <div class="absolute top-4 left-4 z-20 bg-brand-neonRed text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                        - 40% OFF
+                    </div>
+                    <div class="relative overflow-hidden aspect-video bg-black/30 flex items-center justify-center p-8">
+                        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=600&q=80" alt="VR Headset" class="w-4/5 object-contain transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-neonRed transition-colors duration-300">Vortex Nexus VR</h3>
+                        <p class="text-sm text-gray-400 font-light">Resoluto display OLED com 16K de resolução nativa para imersão total.</p>
+                        
+                        <!-- Barra de Estoque Restante -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold text-gray-500">
+                                <span>Resta apenas: <strong class="text-brand-neonRed">1 unidade</strong></span>
+                                <span>98% esgotado</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-neonRed rounded-full animate-pulse" style="width: 98%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <div>
+                                <span class="text-xs text-gray-500 line-through">R$ 5.999,00</span>
+                                <div class="font-display font-bold text-2xl text-white">R$ 3.599,00 <span class="text-xs text-brand-neonRed font-semibold">no Pix</span></div>
+                            </div>
+                            <button onclick="addToCart('Vortex Nexus VR', 3599.00)" class="shimmer-btn bg-brand-neonRed hover:bg-red-700 text-white w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-transform active:scale-95">
+                                <i class="fa-solid fa-plus text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS EM DESTAQUE E MAIS VENDIDOS -->
+    <section id="produtos" class="py-24 bg-brand-darkRed/20 relative z-10 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold tracking-widest text-brand-neonRed uppercase">Elevação do Padrão</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white">Mais Vendidos da Temporada</h2>
+                <p class="text-gray-400 text-sm font-light">Tecnologia avançada para elevar as suas interações corporativas, criativas e de entretenimento digital diárias.</p>
+            </div>
+
+            <!-- Grid de Produtos Premium -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Produto Card 1 -->
+                <div class="group glass-panel rounded-2xl p-4 border-white/5 hover:border-brand-neonRed/30 transition-all duration-300 flex flex-col justify-between h-full relative">
+                    <div class="relative w-full aspect-square bg-black/40 rounded-xl overflow-hidden flex items-center justify-center p-4">
+                        <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80" alt="Consola" class="object-contain w-5/6 h-5/6 transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-2 right-2 bg-white/10 text-white text-[9px] font-bold px-2 py-1 rounded backdrop-blur">CATEGORIA ALPHA</span>
+                    </div>
+                    <div class="pt-4 space-y-2">
+                        <h4 class="font-bold text-white group-hover:text-brand-neonRed transition-colors duration-300 text-base">Consola Orbital V2</h4>
+                        <div class="flex items-center gap-1.5">
+                            <div class="flex text-yellow-500 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-500 font-bold">(254 avaliações)</span>
+                        </div>
+                        <div class="flex items-end justify-between pt-2">
+                            <div>
+                                <span class="text-[10px] text-gray-500 line-through">R$ 5.100,00</span>
+                                <div class="font-display font-bold text-lg text-white">R$ 4.499,00</div>
+                            </div>
+                            <button onclick="addToCart('Consola Orbital V2', 4499.00)" class="bg-white/5 hover:bg-brand-neonRed text-white hover:text-white w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 active:scale-90">
+                                <i class="fa-solid fa-cart-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto Card 2 -->
+                <div class="group glass-panel rounded-2xl p-4 border-white/5 hover:border-brand-neonRed/30 transition-all duration-300 flex flex-col justify-between h-full relative">
+                    <div class="relative w-full aspect-square bg-black/40 rounded-xl overflow-hidden flex items-center justify-center p-4">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Fone de ouvido" class="object-contain w-5/6 h-5/6 transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-2 right-2 bg-brand-neonRed text-white text-[9px] font-bold px-2 py-1 rounded backdrop-blur">BEST SELLER</span>
+                    </div>
+                    <div class="pt-4 space-y-2">
+                        <h4 class="font-bold text-white group-hover:text-brand-neonRed transition-colors duration-300 text-base">Vortex Headphone Alpha</h4>
+                        <div class="flex items-center gap-1.5">
+                            <div class="flex text-yellow-500 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-500 font-bold">(1.2k avaliações)</span>
+                        </div>
+                        <div class="flex items-end justify-between pt-2">
+                            <div>
+                                <span class="text-[10px] text-gray-500 line-through">R$ 1.999,00</span>
+                                <div class="font-display font-bold text-lg text-white">R$ 1.699,00</div>
+                            </div>
+                            <button onclick="addToCart('Vortex Headphone Alpha', 1699.00)" class="bg-white/5 hover:bg-brand-neonRed text-white hover:text-white w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 active:scale-90">
+                                <i class="fa-solid fa-cart-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto Card 3 -->
+                <div class="group glass-panel rounded-2xl p-4 border-white/5 hover:border-brand-neonRed/30 transition-all duration-300 flex flex-col justify-between h-full relative">
+                    <div class="relative w-full aspect-square bg-black/40 rounded-xl overflow-hidden flex items-center justify-center p-4">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Sapatilhas" class="object-contain w-5/6 h-5/6 transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-2 right-2 bg-white/10 text-white text-[9px] font-bold px-2 py-1 rounded backdrop-blur">CATEGORIA RUNNING</span>
+                    </div>
+                    <div class="pt-4 space-y-2">
+                        <h4 class="font-bold text-white group-hover:text-brand-neonRed transition-colors duration-300 text-base">Tênis Vector Run Carbon</h4>
+                        <div class="flex items-center gap-1.5">
+                            <div class="flex text-yellow-500 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-500 font-bold">(87 avaliações)</span>
+                        </div>
+                        <div class="flex items-end justify-between pt-2">
+                            <div>
+                                <span class="text-[10px] text-gray-500 line-through">R$ 1.100,00</span>
+                                <div class="font-display font-bold text-lg text-white">R$ 950,00</div>
+                            </div>
+                            <button onclick="addToCart('Tênis Vector Run Carbon', 950.00)" class="bg-white/5 hover:bg-brand-neonRed text-white hover:text-white w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 active:scale-90">
+                                <i class="fa-solid fa-cart-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto Card 4 -->
+                <div class="group glass-panel rounded-2xl p-4 border-white/5 hover:border-brand-neonRed/30 transition-all duration-300 flex flex-col justify-between h-full relative">
+                    <div class="relative w-full aspect-square bg-black/40 rounded-xl overflow-hidden flex items-center justify-center p-4">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Relogio" class="object-contain w-5/6 h-5/6 transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-2 right-2 bg-brand-neonRed text-white text-[9px] font-bold px-2 py-1 rounded backdrop-blur">NOVIDADE</span>
+                    </div>
+                    <div class="pt-4 space-y-2">
+                        <h4 class="font-bold text-white group-hover:text-brand-neonRed transition-colors duration-300 text-base">Smartwatch Chronos Neo</h4>
+                        <div class="flex items-center gap-1.5">
+                            <div class="flex text-yellow-500 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-500 font-bold">(412 avaliações)</span>
+                        </div>
+                        <div class="flex items-end justify-between pt-2">
+                            <div>
+                                <span class="text-[10px] text-gray-500 line-through">R$ 2.100,00</span>
+                                <div class="font-display font-bold text-lg text-white">R$ 1.899,00</div>
+                            </div>
+                            <button onclick="addToCart('Smartwatch Chronos Neo', 1899.00)" class="bg-white/5 hover:bg-brand-neonRed text-white hover:text-white w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 active:scale-90">
+                                <i class="fa-solid fa-cart-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DEPOIMENTOS ANIMADOS (FADE E SLIDE EMOCIONAL) -->
+    <section class="py-24 relative overflow-hidden z-10 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold tracking-widest text-brand-neonRed uppercase">Ecoando Experiências</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Opinião de Quem já Vive o Futuro</h2>
+            </div>
+
+            <!-- Slider Container de Depoimentos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="glass-panel p-8 rounded-3xl border-white/5 space-y-6 flex flex-col justify-between shadow-xl relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-brand-neonRed/10 text-5xl"></i>
+                    <p class="text-gray-300 font-light leading-relaxed italic relative z-10 text-sm">
+                        "O Vortex Pro superou todas as expectativas em termos de velocidade, latência acústica e design. É incrível como ele une sofisticação extrema com uma robustez que transborda qualidade tecnológica."
+                    </p>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Beatriz" class="w-12 h-12 rounded-full object-cover border-2 border-brand-neonRed/50">
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Beatriz Albuquerque</h4>
+                            <span class="text-xs text-brand-neonRed font-semibold">Tech Lead e Designer 3D</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="glass-panel p-8 rounded-3xl border-brand-neonRed/20 space-y-6 flex flex-col justify-between shadow-xl relative bg-brand-darkRed/10">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-brand-neonRed/10 text-5xl"></i>
+                    <p class="text-gray-300 font-light leading-relaxed italic relative z-10 text-sm">
+                        "Estou completamente impactado com a agilidade do ecossistema de envio da Vortex. O produto chegou em pouquíssimas horas em uma embalagem com iluminação inteligente. Atendimento digno de uma corporação de ponta."
+                    </p>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Felipe" class="w-12 h-12 rounded-full object-cover border-2 border-brand-neonRed/50">
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Felipe Vasconcellos</h4>
+                            <span class="text-xs text-brand-neonRed font-semibold">Fundador da Horizon Venture</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="glass-panel p-8 rounded-3xl border-white/5 space-y-6 flex flex-col justify-between shadow-xl relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-brand-neonRed/10 text-5xl"></i>
+                    <p class="text-gray-300 font-light leading-relaxed italic relative z-10 text-sm">
+                        "O design minimalista se alinha perfeitamente ao conceito de escritório tecnológico. Uso diariamente por mais de 8 horas ininterruptas e o conforto acústico e térmico é excelente. Uma obra de arte em forma de hardware."
+                    </p>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Henrique" class="w-12 h-12 rounded-full object-cover border-2 border-brand-neonRed/50">
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Henrique D'Avila</h4>
+                            <span class="text-xs text-brand-neonRed font-semibold">Arquiteto de Software</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO BENEFÍCIOS DO CLIENTE -->
+    <section class="py-24 border-t border-white/5 bg-black/60 relative z-10 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <span class="text-xs font-bold tracking-widest text-brand-neonRed uppercase">Por que Escolher-nos</span>
+                    <h3 class="font-display font-extrabold text-3xl text-white">Inovação sob demanda em sua rotina</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Combinamos design disruptivo com logística imediata para que a sua experiência seja o mais fluida possível.</p>
+                </div>
+                <!-- Card Benefício 1 -->
+                <div class="glass-panel p-6 rounded-2xl border-white/5 space-y-3 hover:border-brand-neonRed/20 transition-all">
+                    <div class="w-12 h-12 rounded-lg bg-brand-crimson/10 flex items-center justify-center text-brand-neonRed text-xl">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base">Entrega Exclusiva Express</h4>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">Em capitais selecionadas, receba os seus produtos premium em até 2 horas via drone de entrega ultra segura.</p>
+                </div>
+                <!-- Card Benefício 2 -->
+                <div class="glass-panel p-6 rounded-2xl border-white/5 space-y-3 hover:border-brand-neonRed/20 transition-all">
+                    <div class="w-12 h-12 rounded-lg bg-brand-crimson/10 flex items-center justify-center text-brand-neonRed text-xl">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base">Carbono Neutro</h4>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">Emissão totalmente compensada em toda a jornada logística de fabricação e despacho internacional.</p>
+                </div>
+                <!-- Card Benefício 3 -->
+                <div class="glass-panel p-6 rounded-2xl border-white/5 space-y-3 hover:border-brand-neonRed/20 transition-all">
+                    <div class="w-12 h-12 rounded-lg bg-brand-crimson/10 flex items-center justify-center text-brand-neonRed text-xl">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base">Suporte 24/7 de Alta Performance</h4>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">Central dedicada com inteligência virtual em tempo real para te auxiliar em qualquer demanda técnica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER ULTRA ELEGANTE -->
+    <footer class="bg-black text-gray-400 py-16 border-t border-white/5 relative z-10 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+            
+            <!-- Vortex Brand -->
+            <div class="lg:col-span-2 space-y-6">
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-9 h-9 flex items-center justify-center rounded-lg bg-gradient-to-tr from-brand-crimson to-brand-neonRed shadow-[0_0_15px_rgba(255,30,39,0.5)]">
+                        <span class="font-display font-bold text-white text-xl">V</span>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-wider text-white">VORTEX<span class="text-brand-neonRed">.</span></span>
+                </a>
+                <p class="text-sm font-light leading-relaxed max-w-sm">
+                    Reinventando as fronteiras do e-commerce mundial com estética refinada, segurança de padrão criptográfico e engenharia disruptiva.
+                </p>
+                <!-- Newsletter com micro-interação -->
+                <div class="space-y-3 max-w-sm">
+                    <label class="text-xs font-bold uppercase text-white tracking-widest block">Receba o Futuro</label>
+                    <div class="relative flex items-center">
+                        <input type="email" placeholder="Seu e-mail premium..." class="w-full bg-brand-darkRed/20 text-xs rounded-xl pl-4 pr-12 py-3.5 border border-white/10 focus:border-brand-neonRed focus:outline-none transition-all duration-300 text-white placeholder-white/20">
+                        <button class="absolute right-2 bg-brand-neonRed text-white hover:bg-red-700 w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 transform active:scale-95">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Links Rápidos -->
+            <div>
+                <h4 class="font-bold text-white text-sm tracking-wider uppercase mb-6">Navegação</h4>
+                <ul class="space-y-3 text-sm font-light">
+                    <li><a href="#" class="hover:text-brand-neonRed transition-colors duration-200">Coleções Exclusivas</a></li>
+                    <li><a href="#" class="hover:text-brand-neonRed transition-colors duration-200">Personalização Pro</a></li>
+                    <li><a href="#" class="hover:text-brand-neonRed transition-colors duration-200">Lojas Virtuais</a></li>
+                    <li><a href="#" class="hover:text-brand-neonRed transition-colors duration-200">Rastreio Premium</a></li>
+                </ul>
+            </div>
+
+            <!-- Ajuda & Termos -->
+            <div>
+                <h4 class="font-bold text-white text-sm tracking-wider uppercase mb-6">Suporte</h4>
+                <ul class="space-y-3 text-sm font-light">
+                    <li><a href="#" class="hover:text-brand-neonRed transition-colors duration-200">FAQ Integrado</a></li>
+                    <li><a href="#" class="hover:text-brand-neonRed transition-colors duration-200">Canal de Ajuda</a></li>
+                    <li><a href="#" class="hover:text-brand-neonRed transition-colors duration-200">Políticas de Devolução</a></li>
+                    <li><a href="#" class="hover:text-brand-neonRed transition-colors duration-200">Termos & Criptografia</a></li>
+                </ul>
+            </div>
+
+            <!-- Redes Sociais & Contato -->
+            <div class="space-y-6">
+                <h4 class="font-bold text-white text-sm tracking-wider uppercase mb-6">Conexões</h4>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-neonRed text-white flex items-center justify-center transition-all duration-300"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-neonRed text-white flex items-center justify-center transition-all duration-300"><i class="fa-brands fa-x-twitter text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-neonRed text-white flex items-center justify-center transition-all duration-300"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                </div>
+                <div class="text-xs font-light">
+                    <div>Telefone Dedicado:</div>
+                    <div class="text-white font-bold mt-1">0800 2026 VORTEX</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-white/5 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-light">
+            <div>© 2026 Vortex Technologies S.A. Todos os direitos reservados.</div>
+            <div class="flex items-center gap-4">
+                <span class="hover:text-white cursor-pointer transition-colors">Termos de Serviço</span>
+                <span class="hover:text-white cursor-pointer transition-colors">Políticas de Privacidade</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERFACE DO CARRINHO LATERAL PREMIUM (GLASS) -->
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[450px] glass-panel border-l border-white/10 z-50 transform translate-x-full transition-transform duration-500 shadow-[0_0_50px_rgba(0,0,0,0.8)] flex flex-col justify-between">
+        <div class="p-6 overflow-y-auto flex-grow space-y-6">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-brand-neonRed text-xl"></i>
+                    <h3 class="font-display font-bold text-xl text-white">Sua Sacola</h3>
+                </div>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Listagem de Itens no Car
